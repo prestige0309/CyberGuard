@@ -82,8 +82,8 @@ const features = [
   {
     icon: Shield,
     title: "AI-Powered Risk Score",
-    description: "Complete our 8-question assessment and receive a personalized Cyber Risk Score with targeted recommendations.",
-    href: "/quiz",
+    description: "Complete our 24-question assessment across 4 security domains and receive a weighted Risk Score with personalised recommendations.",
+    href: "/assessment",
     color: "text-blue-900",
     bg: "bg-blue-100",
     border: "border-blue-200",
@@ -211,14 +211,14 @@ export default function HomePage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-12">
-                <ProtectedLink
-                  to="/quiz"
+                <Link
+                  to="/assessment"
                   className="btn-primary flex items-center justify-center gap-2 text-base px-8 py-4"
                 >
                   <Shield size={18} />
                   Take the Risk Assessment
                   <ArrowRight size={16} />
-                </ProtectedLink>
+                </Link>
                 <ProtectedLink
                   to="/threats"
                   className="btn-secondary flex items-center justify-center gap-2 text-base px-8 py-4"
@@ -322,7 +322,7 @@ export default function HomePage() {
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map(({ icon: Icon, title, description, href, color, bg, border }) => {
-            const isProtected = ["/quiz", "/threats", "/dashboard"].includes(href);
+            const isProtected = ["/quiz", "/threats", "/dashboard"].includes(href) && href !== "/assessment";
             const CardLink = isProtected ? ProtectedLink : Link;
             return (
               <CardLink
@@ -389,14 +389,14 @@ export default function HomePage() {
               How Vulnerable Are You?
             </h2>
             <p className="text-slate-600 mb-8">
-              Take our 8-question cybersecurity risk assessment and get your personalized
-              Cyber Risk Score with actionable recommendations in under 3 minutes.
+              Take our 24-question cybersecurity risk assessment across 4 security domains and get your
+              personalised Risk Score with actionable recommendations tailored to your weakest areas.
             </p>
-            <ProtectedLink to="/quiz" className="btn-primary inline-flex items-center gap-2 text-lg px-10 py-4">
+            <Link to="/assessment" className="btn-primary inline-flex items-center gap-2 text-lg px-10 py-4">
               <Shield size={20} />
               Start Free Assessment
               <ArrowRight size={18} />
-            </ProtectedLink>
+            </Link>
           </div>
         </div>
       </section>

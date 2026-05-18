@@ -1,30 +1,45 @@
 import { useEffect, useState } from "react";
 import { RadarChart, PolarGrid, PolarAngleAxis, Radar, ResponsiveContainer } from "recharts";
-import { getRiskLevel } from "@/constants/quizData";
+import { Link } from "react-router-dom";
+import { DOMAINS, RISK_META, type DomainKey } from "@/constants/assessmentData";
 
-const DEFAULT_CATEGORY_SCORES: Record<string, number> = {
-  Passwords: 45,
-  Browsing: 70,
-  Devices: 60,
-  Social: 55,
-  Email: 80,
-  Network: 50,
+const DEFAULT_DOMAIN_SCORES: Record<string, number> = {
+  "Password Security": 50,
+  "Phishing & Scam Awareness": 50,
+  "Device & Network Security": 50,
+  "Social Media Privacy": 50,
 };
+
+function getRiskFromAssessment(overallScore: number | null) {
+  if (overallScore === null) return RISK_META["Medium"];
+  if (overallScore >= 75) return RISK_META["Low"];
+  if (overallScore >= 50) return RISK_META["Medium"];
+  if (overallScore >= 25) return RISK_META["High"];
+  return RISK_META["Critical"];
+}
 
 export default function RiskGauge() {
   const [displayScore, setDisplayScore] = useState(0);
 
-  const quizResult = (() => {
+  const assessmentResult = (() => {
     try {
-      return JSON.parse(localStorage.getItem("cyberguard_quiz_result") || "null");
+      const submissions = JSON.parse(localStorage.getItem("cyberguard_assessment_submissions") || "[]");
+      return submissions.length > 0 ? submissions[submissions.length - 1] : null;
     } catch {
       return null;
     }
   })();
 
-  const score = quizResult?.totalScore ?? 64;
-  const categoryScores = quizResult?.categoryScores ?? DEFAULT_CATEGORY_SCORES;
-  const risk = getRiskLevel(score);
+  const score = assessmentResult?.overallScore ?? 50;
+  const hasRealData = assessmentResult !== null;
+
+  const categoryScores: Record<string, number> = assessmentResult?.domainScores
+    ? Object.fromEntries(
+      DOMAINS.map(d => [d.label, assessmentResult.domainScores[d.key as DomainKey] ?? 0])
+    )
+    : DEFAULT_DOMAIN_SCORES;
+
+  const risk = getRiskFromAssessment(assessmentResult?.overallScore ?? null);
 
   useEffect(() => {
     let current = 0;
@@ -93,15 +108,23 @@ export default function RiskGauge() {
               color: risk.color,
             }}
           >
-            {risk.label} RISK
+            {risk.label.toUpperCase()}
           </div>
+          {!hasRealData && (
+            <Link
+              to="/assessment"
+              className="mt-3 text-xs text-blue-700 font-semibold hover:underline"
+            >
+              Take assessment to see your real score →
+            </Link>
+          )}
         </div>
 
         {/* Category bars */}
         <div className="space-y-2.5">
           {Object.entries(categoryScores).map(([cat, val]) => {
             const s = val as number;
-            const c = s >= 70 ? "#16a34a" : s >= 45 ? "#d97706" : "#ef4444";
+            const c = s >= 75 ? "#16a34a" : s >= 50 ? "#d97706" : s >= 25 ? "#ea580c" : "#dc2626";
             return (
               <div key={cat}>
                 <div className="flex justify-between text-xs mb-1">
@@ -141,11 +164,12 @@ export default function RiskGauge() {
           </RadarChart>
         </ResponsiveContainer>
 
-        <div className="mt-4 grid grid-cols-3 gap-2">
+        <div className="mt-4 grid grid-cols-2 gap-2">
           {[
-            { color: "#16a34a", label: "Strong (70+)" },
-            { color: "#d97706", label: "Fair (45–69)" },
-            { color: "#ef4444", label: "Weak (<45)" },
+            { color: "#16a34a", label: "Good (75+)" },
+            { color: "#d97706", label: "Fair (50–74)" },
+            { color: "#ea580c", label: "Weak (25–49)" },
+            { color: "#dc2626", label: "Critical (<25)" },
           ].map(({ color, label }) => (
             <div key={label} className="flex items-center gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: color }} />

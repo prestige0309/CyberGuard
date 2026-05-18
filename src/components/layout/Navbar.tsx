@@ -6,13 +6,13 @@ import { useAuth } from "@/context/AuthContext";
 // Public: always visible
 const publicNavLinks = [
   { href: "/", label: "Home" },
+  { href: "/assessment", label: "Risk Assessment" },
   { href: "/tips", label: "Protection Tips" },
   { href: "/news", label: "Cyber News" },
 ];
 
 // Protected: only visible when logged in
 const protectedNavLinks = [
-  { href: "/quiz", label: "Risk Assessment" },
   { href: "/threats", label: "Threat Library" },
   { href: "/tools/password-checker", label: "Password Tools" },
 ];
@@ -79,11 +79,10 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   to={link.href}
-                  className={`nav-link px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
-                    location.pathname === link.href
+                  className={`nav-link px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${location.pathname === link.href
                       ? "text-blue-900 bg-blue-50"
                       : "text-slate-600 hover:text-blue-900 hover:bg-blue-50/60"
-                  }`}
+                    }`}
                 >
                   {link.label}
                 </Link>
@@ -139,9 +138,8 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed top-0 right-0 h-full w-80 z-50 lg:hidden transition-transform duration-300 ${
-          isOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed top-0 right-0 h-full w-80 z-50 lg:hidden transition-transform duration-300 ${isOpen ? "translate-x-0" : "translate-x-full"
+          }`}
         style={{
           background: "rgba(255,255,255,0.99)",
           backdropFilter: "blur(30px)",
@@ -166,11 +164,10 @@ export default function Navbar() {
             <Link
               key={link.href}
               to={link.href}
-              className={`flex items-center justify-between px-4 py-3 rounded-lg transition-all duration-200 group ${
-                location.pathname === link.href
+              className={`flex items-center justify-between px-4 py-3 rounded-lg transition-all duration-200 group ${location.pathname === link.href
                   ? "bg-blue-50 text-blue-900 border border-blue-200"
                   : "text-slate-600 hover:text-blue-900 hover:bg-blue-50/60"
-              }`}
+                }`}
             >
               <span className="font-medium">{link.label}</span>
               <ChevronRight size={16} className="text-slate-400 group-hover:text-blue-600 transition-colors" />

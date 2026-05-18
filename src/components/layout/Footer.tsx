@@ -3,7 +3,7 @@ import { Shield, Github, Twitter, Linkedin, Heart } from "lucide-react";
 
 const footerLinks = {
   Product: [
-    { label: "Risk Assessment", href: "/quiz" },
+    { label: "Risk Assessment", href: "/assessment" },
     { label: "Threat Library", href: "/threats" },
     { label: "Protection Tips", href: "/tips" },
     { label: "Dashboard", href: "/dashboard" },

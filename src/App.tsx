@@ -15,6 +15,8 @@ import DashboardHome from "@/pages/DashboardHome";
 import ProfilePage from "@/pages/ProfilePage";
 import NotFound from "@/pages/NotFound";
 import PasswordCheckerPage from "@/pages/PasswordCheckerPage";
+import AssessmentPage from "@/pages/AssessmentPage";
+import AssessmentResultsPage from "@/pages/AssessmentResultsPage";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 
@@ -119,6 +121,9 @@ function AppRoutes() {
       <Route element={<PublicLayout />}>
         {/* Always-public pages */}
         <Route path="/" element={<HomePage />} />
+        <Route path="/assessment" element={<AssessmentPage />} />
+        <Route path="/assessment/results/:id" element={<AssessmentResultsPage />} />
+        <Route path="/assessment/results" element={<AssessmentResultsPage />} />
         <Route path="/tips" element={<TipsPage />} />
         <Route path="/news" element={<NewsPage />} />
 

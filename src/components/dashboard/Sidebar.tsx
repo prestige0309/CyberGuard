@@ -12,7 +12,7 @@ const navItems = [
   { to: "/dashboard/profile", icon: User, label: "My Profile" },
   { to: "/threats", icon: Shield, label: "Threat Library" },
   { to: "/tips", icon: CheckSquare, label: "Protection Tips" },
-  { to: "/quiz", icon: Settings, label: "Risk Assessment" },
+  { to: "/assessment", icon: Settings, label: "Risk Assessment" },
 ];
 
 interface SidebarProps {

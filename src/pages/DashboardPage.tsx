@@ -5,9 +5,16 @@ import {
   RadarChart, PolarGrid, PolarAngleAxis, Radar, ResponsiveContainer,
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
 } from "recharts";
-import { getRiskLevel } from "@/constants/quizData";
+import { RISK_META } from "@/constants/assessmentData";
 import { allTips } from "@/constants/tips";
 import type { QuizResult } from "@/types";
+
+function getRiskLevel(score: number) {
+  if (score >= 75) return RISK_META["Low"];
+  if (score >= 50) return RISK_META["Medium"];
+  if (score >= 25) return RISK_META["High"];
+  return RISK_META["Critical"];
+}
 
 const TIPS_KEY = "cyberguard_completed_tips";
 
@@ -78,10 +85,10 @@ export default function DashboardPage() {
             <Shield size={56} className="text-slate-700 mx-auto mb-6" />
             <h2 className="text-2xl font-bold mb-3">No Dashboard Data Yet</h2>
             <p className="text-slate-400 mb-8">
-              Take the Cyber Risk Assessment to unlock your personalized security dashboard 
+              Take the Cyber Risk Assessment to unlock your personalized security dashboard
               with radar charts and score tracking.
             </p>
-            <Link to="/quiz" className="btn-primary inline-flex items-center gap-2">
+            <Link to="/assessment" className="btn-primary inline-flex items-center gap-2">
               <Shield size={16} />
               Take Assessment
               <ArrowRight size={14} />
@@ -326,7 +333,7 @@ export default function DashboardPage() {
             <h3 className="font-bold mb-1">Update Your Risk Score</h3>
             <p className="text-sm text-slate-400">Retake the assessment to track your security improvement over time.</p>
           </div>
-          <Link to="/quiz" className="btn-primary flex items-center gap-2 flex-shrink-0">
+          <Link to="/assessment" className="btn-primary flex items-center gap-2 flex-shrink-0">
             <Shield size={16} />
             Retake Assessment
           </Link>

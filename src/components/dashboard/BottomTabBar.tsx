@@ -5,10 +5,10 @@ import { sampleThreats } from "@/data/sampleThreats";
 
 const tabs = [
   { to: "/dashboard", icon: LayoutDashboard, label: "Home", exact: true },
-  { to: "/quiz",      icon: Shield,          label: "Risk",    exact: false },
-  { to: "/threats",   icon: AlertTriangle,   label: "Threats", exact: false },
-  { to: "/tips",      icon: CheckSquare,     label: "Tips",    exact: false },
-  { to: "/dashboard/profile", icon: User,    label: "Profile", exact: false },
+  { to: "/assessment", icon: Shield, label: "Risk", exact: false },
+  { to: "/threats", icon: AlertTriangle, label: "Threats", exact: false },
+  { to: "/tips", icon: CheckSquare, label: "Tips", exact: false },
+  { to: "/dashboard/profile", icon: User, label: "Profile", exact: false },
 ];
 
 export default function BottomTabBar() {

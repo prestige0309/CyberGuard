@@ -52,6 +52,8 @@ export default function StatsCards() {
 
   const quizResult = (() => {
     try {
+      const submissions = JSON.parse(localStorage.getItem("cyberguard_assessment_submissions") || "[]");
+      if (submissions.length > 0) return { totalScore: submissions[submissions.length - 1].overallScore };
       return JSON.parse(localStorage.getItem("cyberguard_quiz_result") || "null");
     } catch {
       return null;
@@ -66,8 +68,8 @@ export default function StatsCards() {
     }
   })();
 
-  const riskScore = quizResult?.totalScore ?? 64;
-  const scoreColor = riskScore >= 76 ? "#16a34a" : riskScore >= 56 ? "#d97706" : riskScore >= 31 ? "#d97706" : "#ef4444";
+  const riskScore = quizResult?.totalScore ?? null;
+  const scoreColor = riskScore === null ? "#94a3b8" : riskScore >= 75 ? "#16a34a" : riskScore >= 50 ? "#d97706" : riskScore >= 25 ? "#ea580c" : "#dc2626";
 
   const daysSinceJoin = user?.createdAt
     ? Math.floor((Date.now() - new Date(user.createdAt).getTime()) / (1000 * 60 * 60 * 24))
@@ -77,8 +79,8 @@ export default function StatsCards() {
     {
       icon: <Shield size={18} style={{ color: scoreColor }} />,
       label: "Cyber Risk Score",
-      value: `${riskScore}/100`,
-      sub: riskScore >= 76 ? "Low risk — Keep it up!" : riskScore >= 56 ? "Moderate — Room to improve" : "High risk — Take action",
+      value: riskScore !== null ? `${riskScore}/100` : "N/A",
+      sub: riskScore === null ? "Take the assessment" : riskScore >= 75 ? "Low risk — Keep it up!" : riskScore >= 50 ? "Medium — Room to improve" : riskScore >= 25 ? "High risk — Act now" : "Critical — Urgent action needed",
       color: scoreColor,
       borderColor: `${scoreColor}40`,
     },
